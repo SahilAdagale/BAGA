@@ -16,19 +16,16 @@ services:
       - key: GROQ_API_KEY
         sync: false
 
-  # Frontend Service
-  - type: web
+  # Frontend Service (Static Site)
+  - type: static_site
     name: baga-frontend
-    env: node
     buildCommand: npm install && npm run build
-    startCommand: npm run start
+    publishPath: out
     rootDir: frontend
     envVars:
       - key: NEXT_PUBLIC_FLASK_API_URL
-        fromService:
-          type: web
-          name: baga-backend
-          property: host
+        value: https://baga-backend.onrender.com # Replace with your actual backend URL after first deploy
+
       - key: NEXT_PUBLIC_FIREBASE_API_KEY
         sync: false
       - key: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
@@ -41,3 +38,4 @@ services:
         sync: false
       - key: NEXT_PUBLIC_FIREBASE_APP_ID
         sync: false
+
