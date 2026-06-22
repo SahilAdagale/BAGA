@@ -79,7 +79,8 @@ python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python train_model.py     # Generate models
-python app.py             # Start server on :5000
+.\.venv\Scripts\Activate.ps1   #activate the existing .venv folder
+python app.py               #after activation run this
 ```
 
 ### 3. Frontend Setup
